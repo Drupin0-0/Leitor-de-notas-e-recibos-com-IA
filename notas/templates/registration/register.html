@@ -5,6 +5,14 @@
   <link rel="stylesheet" href="{% static 'notas/css/estilo.css' %}">
 </head>
 <body>
+    <main>
+    <h1>Register</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+    </main>
   ...
   <script src="{% static 'notas/js/app.js' %}"></script>
 </body>
