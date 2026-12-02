@@ -1,0 +1,22 @@
+html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    #page-title-404 {
+      position: static;
+      margin: 0;
+      margin-bottom: 15rem;
+      text-align: center;
+      font-size: 2rem;
+      color: var(--caneta, #b83a2a);
+    }

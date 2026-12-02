@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Detalhe da nota</title>
+  <link rel="stylesheet" href="{% static 'notas/css/style.css' %}">
+</head>
+<body>
+  <p><a href="{% url 'home' %}">Voltar às notas</a></p>
+  <h1>Detalhe da nota</h1>
+
+  <p><strong>Status:</strong> {{ nota.get_status_display }}</p>
+  {% if nota.motivo_revisao %}
+    <section>
+      <h2>Motivo da revisão</h2>
+      <p>{{ nota.motivo_revisao }}</p>
+    </section>
+  {% endif %}
+
+  <h2>Dados da nota</h2>
+  <dl>
+    <dt>Fornecedor</dt>
+    <dd>{{ nota.fornecedor|default:"-" }}</dd>
+
+    <dt>Data de emissão</dt>
+    <dd>{{ nota.data_emissao|date:"d/m/Y"|default:"-" }}</dd>
+
+    <dt>Total</dt>
+    <dd>
+      {% if nota.total is not None %}
+        R$ {{ nota.total|floatformat:2 }}
+      {% else %}
+        -
+      {% endif %}
+    </dd>
+
+    <dt>Enviada em</dt>
+    <dd>{{ nota.criada_em|date:"d/m/Y H:i" }}</dd>
+  </dl>
+
+  <h2>Itens identificados</h2>
+  {% if nota.itens.all %}
+    <table>
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Quantidade</th>
+          <th>Valor unitário</th>
+          <th>Valor total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in nota.itens.all %}
+          <tr>
+            <td>{{ item.descricao }}</td>
+            <td>{{ item.quantidade|floatformat:"-3" }}</td>
+            <td>{{ item.valor_unitario|default_if_none:"-"|floatformat:2 }}</td>
+            <td>{{ item.valor_total|default_if_none:"-"|floatformat:2 }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nenhum item foi identificado nesta nota.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="{% static 'notas/css/style.css' %}">
+</head>
+<body>
+  <h1>Bem-vindo, {{ user.username }}!</h1>
+
+  {% if messages %}
+    <ul class="mensagens">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <h2>Enviar nota</h2>
+  <form id="form-upload" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" id="btn-enviar">Enviar</button>
+    <button type="button" id="btn-scaner">Abrir Scanner</button>
+  </form>
+
+  <dialog id="scanner-modal" aria-labelledby="scanner-titulo">
+    <div class="scanner-cabecalho">
+      <h2 id="scanner-titulo">Escanear nota</h2>
+      <button type="button" id="btn-fechar-scanner" aria-label="Fechar scanner">Fechar</button>
+    </div>
+
+    <p id="scanner-status" role="status">A câmera será aberta após sua autorização.</p>
+
+    <video id="scanner-video" autoplay playsinline muted></video>
+    <canvas id="scanner-canvas" hidden></canvas>
+    <img id="scanner-preview" alt="Prévia da nota" hidden>
+
+    <div class="scanner-acoes">
+      <button type="button" id="btn-tirar-foto">Tirar foto</button>
+      <button type="button" id="btn-repetir-foto" hidden>Tirar outra foto</button>
+      <button type="button" id="btn-usar-foto" hidden>Usar foto</button>
+    </div>
+  </dialog>
+
+  <h2>Suas notas</h2>
+  {% if notas %}
+    <table>
+      <tr>
+        <th>Fornecedor</th><th>Data</th><th>Total</th><th>Status</th><th></th>
+      </tr>
+      {% for nota in notas %}
+        <tr>
+          <td>{{ nota.fornecedor|default:"-" }}</td>
+          <td>{{ nota.data_emissao|date:"d/m/Y"|default:"-" }}</td>
+          <td>{{ nota.total|default:"-" }}</td>
+          <td>{{ nota.get_status_display }}</td>
+          <td><a href="{% url 'nota_detail' nota.id %}">Ver detalhes</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>Você ainda não enviou nenhuma nota.</p>
+  {% endif %}
+
+
+  <script src="{% static 'notas/js/script.js' %}"></script>
+  <button id="btn-logout" onclick="window.location.href='{% url 'logout_view' %}'">Logout</button>
+</body>
+</html>
